@@ -14,7 +14,7 @@
 
 <a id="overview"></a>
 Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
-这里有 **71 个项目与资料入口、5 个技能、108 个场景**，以及 14 组已记录的输入输出。
+这里有 **72 个项目与资料入口、5 个技能、108 个场景**，以及 14 组已记录的输入输出。
 
 <a id="contents"></a>
 | [项目](#projects) | [技能](#skills) | [用法](#catalog) |
@@ -161,6 +161,7 @@ Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
 | 本地模型 | [Verdict / rlcd-modernbert-151m](https://github.com/Heman10x-NGU/Verdict-open-jev) | ModernBERT 决策模型，带评测和浏览器示例。 | README |
 | 本地模型 | [jevos](https://github.com/feder-cr/jev) | 只支持是非判断，兼容 Jev API；一个 1B 模型（MiniCPM）裁剪至 17 层，纯 CPU GGUF，619 MB。 | README |
 | 本地模型 | [VideoJev](https://github.com/MCG-NJU/VideoJev) | 在共享视频前缀上对候选项评分，统一时序定位与多选视频问答；提供 4B 和 35B-A3B 权重。 | 论文 |
+| 本地模型 | [JevAlt](https://github.com/mertkayacs/jevalt) | 英语、土耳其语、德语三个开源 4B 决策模型，提供兼容 Jev 的 `/v1/systemone` 服务；Q4_K_M 量化版在 CPU 上约需 3 GB 内存。 | README |
 
 ### 工具与资源
 
