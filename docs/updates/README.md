@@ -5,6 +5,7 @@ Newly collected does not necessarily mean newly published.
 
 | Collected | Added or expanded |
 |---|---|
+| [December 28, 2026](2026-12-28.md) | 71 new catalog entries, a Papers section and grouped project tables. No new scenario or skill. |
 | [September 22, 2026](2026-09-22.md) | Claim-specific evidence and stale saved judgments; scoped author-report adaptation, no new scenarios. |
 | [September 21, 2026](2026-09-21.md) | Existing scenarios expanded: React view selection and paired adversarial-routing tests. No new scenario count or release. |
 | [September 20, 2026](2026-09-20.md) | Semantic find, sponsor segments, story sensors, MIDI composition, local-model comparisons; parallel job filtering and a Tetris baseline. |

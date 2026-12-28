@@ -14,12 +14,12 @@
 
 <a id="overview"></a>
 Jev chooses, classifies and scores. Your agent supplies evidence and takes action.
-Browse **72 projects and resources, 5 skills and 108 scenarios**, with 14 recorded input/output pairs.
+Browse **143 projects, papers and resources, 5 skills and 108 scenarios**, with 14 recorded input/output pairs.
 
 <a id="contents"></a>
 | [Projects](#projects) | [Skills](#skills) | [Examples](#catalog) |
 |---|---|---|
-| See demos, apps and local models | Install and pick a skill | Find a task, edit a template, see the output |
+| See demos, apps, local models and papers | Install and pick a skill | Find a task, edit a template, see the output |
 
 New here? [Give the install prompt to your agent](#install). Already installed? [Ask it to update](#update).
 [Update log](docs/updates/README.md) · [Contributing](CONTRIBUTING.md)
@@ -51,6 +51,8 @@ Thanks to everyone who has contributed.
 ## Projects
 
 Community projects, separate from our skills. Listed does not mean installed or tested. Alternatives are not official Jev and are not connected automatically.
+
+**Browse:** [Demos](#showcase) · [Apps](#apps) (54) · [Local models](#local-models) (32) · [Tools](#tools) (36) · [Papers](#papers) (21)
 
 <a id="showcase"></a>
 ### Demos
@@ -104,9 +106,15 @@ Community demos and an illustrated guide. Click a preview for the original; thes
 
 [Media credits](docs/media/README.md) · Also explore [semantic ⌘F](#sc-semantic-find) and [story sensors](#sc-story-sensors).
 
-**September 20:** added semantic find, sponsor segments, story sensors, MIDI composition and local-model comparisons. [Research notes →](docs/updates/2026-09-20.md)
+**December 28:** added 21 apps, 17 local models and runtimes, 13 tools and 20 papers. [What changed →](docs/updates/2026-12-28.md) · [September 20 notes](docs/updates/2026-09-20.md)
 
+<a id="apps"></a>
 ### Apps
+
+[Browser & desktop](#apps-browser) · [Coding agents](#apps-coding) · [Search, data & research](#apps-search) · [Everyday & content](#apps-everyday) · [Games & creative](#apps-games)
+
+<a id="apps-browser"></a>
+#### Browser & desktop
 
 | Type | Project | What it does | Source |
 |---|---|---|---|
@@ -114,8 +122,18 @@ Community demos and an illustrated guide. Click a preview for the original; thes
 | Browser | [WebMCP / WindTunnel](https://github.com/nekuda-ai/WindTunnel) | Website-tool selection and a published browser benchmark | Report |
 | Browser | [Stagehand + Jev](https://x.com/kylejeong/status/2101046888468553855) | Jev inside act / observe / extract primitives | Author post |
 | Browser | [Jev Browser Use](https://github.com/wy-coliney/jev-browser-use) | Codex owns typing and verification; Jev picks controls | README |
-| Research | [Jev Social](https://github.com/socai-io/jev-social) | Jev chooses bounded social-browser actions; socai CLI executes in the user's logged-in Chrome and keeps source-linked evidence | README |
 | Desktop | [Jev Desktop](https://github.com/yikangy873-gif/jev-desktop) | Bounded controls in an existing Codex CUA runtime | README |
+| Browser | [jev-voice-browser](https://github.com/moritzkremb/jev-voice-browser) | Voice control for a Playwright browser; each partial transcript becomes typed intent and target questions | README |
+| Browser | [jev-browser (Ying-Kai-Liao)](https://github.com/Ying-Kai-Liao/jev-browser) | An LLM plans through MCP; Jev picks the element, action and value; Playwright executes | README |
+| Desktop | [jevdrive](https://github.com/awesamarth/jevdrive) | Computer use for agents through Cua Driver; macOS alpha | README |
+| Testing | [jev-ui-test](https://github.com/buer2233/jev-ui-test) | Natural-language UI test cases run by pytest; Jev scores page elements and assertions stay in code | README |
+| Testing | [Decisium](https://github.com/andletenkov/decisium) | Plain-English Gherkin steps in a real browser; recorded steps replay without model calls | README |
+
+<a id="apps-coding"></a>
+#### Coding agents
+
+| Type | Project | What it does | Source |
+|---|---|---|---|
 | Agent | [Jev Codex Router](https://github.com/0xNatoshi/jev-codex-router) | Recommend a model tier per turn; inspect shadow mode | README |
 | Agent | [Codex Jev Router (suenot)](https://github.com/suenot/codex-jev-router) | Selects a Codex subagent model and reasoning tier from task summaries with local confidence gates; uncertain decisions fall back to Sol | README |
 | Context | [winnow](https://github.com/GhalebDweikat/winnow) | Recoverable tool-output filtering and recall stubs | README |
@@ -125,6 +143,18 @@ Community demos and an illustrated guide. Click a preview for the original; thes
 | Context | [compact-adviser](https://github.com/kunchenguid/compact-adviser) | Judge when to compact, not what to delete | README |
 | Agent | [pi-warden](https://github.com/DevMortimer/pi-warden) | Check drift, loops and unsupported done claims | README |
 | Security | [jev-shield (caiovicentino)](https://github.com/caiovicentino/jev-shield) | MCP screening signal; not a security boundary | README |
+| Agent | [Canny](https://github.com/qkal/Canny) | Hooks for Claude Code and Codex that refuse a "done" claim without a passing check; Jev only advises | README |
+| Agent | [pi-jev](https://github.com/y0usaf/pi-jev) | Judges bash, write and edit calls in the Pi agent before they run | README |
+| Context | [jev-pruner](https://github.com/tamaratran/jev-pruner) | Trims long Bash output before the main model sees it; short output passes untouched | README |
+| Skills | [SkillRanker](https://github.com/Dicklesworthstone/skillranker) | Rust CLI that ranks agent skills for the next step; MIT plus a custom rider, so read the license | README |
+| Review | [jev-lint](https://github.com/ckorhonen/jev-lint) | Checks agent edits against plain-language team rules right after each write | README |
+
+<a id="apps-search"></a>
+#### Search, data & research
+
+| Type | Project | What it does | Source |
+|---|---|---|---|
+| Research | [Jev Social](https://github.com/socai-io/jev-social) | Jev chooses bounded social-browser actions; socai CLI executes in the user's logged-in Chrome and keeps source-linked evidence | README |
 | Data | [pg-jev](https://github.com/realZachi/pg-jev) | Semantic SQL extension; requires plpython3u/superuser | README |
 | Data | [jevql](https://github.com/kylemclaren/jevql) | CLI semantic evaluation plus ordinary Postgres queries | README |
 | Search | [jevsearch](https://github.com/kylemclaren/jevsearch) | shadcn ⌘K site search: keyword hits first, then one Jev call re-ranks the top 20 | README |
@@ -132,25 +162,51 @@ Community demos and an illustrated guide. Click a preview for the original; thes
 | Research | [1kpapers](https://www.1kpapers.com/) | Paper explorer: generation for summaries, Jev for topics | Directory |
 | Research | [JevGPT](https://github.com/sunyasheng/JevGPT) | Research agent from the paper [JevGPT: Thinking Fast and Slow in Autonomous Research](https://arxiv.org/abs/2610.18272): GPT-5.5 plans the research; in BrowseComp-Plus QA, Jev uses Choice to locate answer lines and Noul to check whether each document region addresses the request, in parallel across many documents; code returns the original passages to GPT. Includes reproduction code for BrowseComp-Plus and NeuCLIRBench | Paper |
 | Research | [VerdictAD](https://github.com/sgstq0811/VerdictAD-Jev-AD) | Few-shot industrial anomaly detection: Clef-Flash 9B Noul decisions on image windows reweight an existing detector's anomaly map. | Paper |
+| Search | [jgrep](https://github.com/keltokhy/jgrep) | grep by description: one yes/no question per line, works on files and pipes | README |
+| Search | [sys1grep](https://github.com/uehaj/sys1grep) | Finds lines by meaning across languages; combine meanings with AND, OR and NOT | README |
+| Search | [jev-reranker](https://github.com/shinpr/jev-reranker) | Reranks retrieved documents and drops those without usable evidence; JSON in, JSON out | README |
+| Data | [neo4jev](https://github.com/jexp/neo4jev) | Walks a Neo4j graph hop by hop, choosing the next relationship with beam search | README |
+| Data | [jev-curate](https://github.com/AkashPriyadarshii/jev-curate) | Filters and scores Parquet or JSONL dataset rows; beta | README |
+
+<a id="apps-everyday"></a>
+#### Everyday & content
+
+| Type | Project | What it does | Source |
+|---|---|---|---|
 | Inbox | [500 / 1,500-email demos](https://madewithjev.com/builds/inbox-triage-1500-emails) | Batch inbox labels; throughput does not prove accuracy | Directory |
 | Messaging | [Jev Chat Assistant](https://github.com/jev-chat/jev-chat-jarvis) | Android overlay: Jev judges intent, danger and next action for the visible QQ, X or Lark chat and ranks three drafted replies; the app fills the pick but never sends | README |
 | Content | [724-ad teardown](https://x.com/TheMattBerman/status/2100654891756589230) | Multiple dimensions per ad, then aggregate a comparison | Author post |
 | Content | [SuperX draft scoring](https://x.com/robj3d3/status/2100722975645598191) | Rubric-based draft review; not a virality guarantee | Directory |
 | Video | [Sponsor Skipper](https://github.com/trungdq88/youtube-sponsor-detection) | Transcript windows to sponsor timestamps | README |
 | UI | [jev-ui (etweisberg)](https://github.com/etweisberg/jev-ui) | Choose predefined React views and optional affordances | README |
+| Home | [Jev for Home Assistant](https://github.com/AboveColin/HA-Jev) | Turns questions about your house into sensors and automation actions | README |
+| Home | [Gut Check](https://github.com/funkadelic/ha-gutcheck) | Weekly Home Assistant checkup; uncertain findings are left alone | README |
+| UI | [Shapeshift](https://github.com/anishfn/shapeshift) | One text box that becomes a timer, checklist, poll or other card as you type; offline by default | README |
+| Browser | [TypeSafe Fun AdBlocker](https://github.com/realZachi/typesafe-adblock) | Chrome demo that asks whether each page element is an ad; the author says it is not a real ad blocker | README |
+
+<a id="apps-games"></a>
+#### Games & creative
+
+| Type | Project | What it does | Source |
+|---|---|---|---|
 | Music | [Jevthoven](https://github.com/cocktailpeanut/jevthoven) | Select music parts; code produces editable MIDI | README |
 | Game | [Jev Tetris](https://github.com/thelau/jev-tetris) | Legal placements with a useful simple-baseline comparison | README |
 | Game | [typesafe-mario](https://github.com/fhshaik/typesafe-mario) | Choose controls from structured emulator state | README |
 | Language | [Probably](https://x.com/southpolesteve/status/2100767781868150938) | Toy semantic control flow; bound every loop | Author post |
 | Demo | [Doom & Wikiracing](https://typesafe.ai/blog/introducing-system-one-models-and-jev) | Watch the official game demos; no standalone repo linked on this page. | Author demo |
+| Robotics | [jev-drone](https://github.com/RomanSlack/jev-drone) | MuJoCo drone course: classical vision builds the scene, Jev picks the maneuver | README |
+| Robotics | [jev drone cam](https://github.com/twidtwid/jev-dronecam) | Simulated drone finds a photographed spot in a room using Box questions | README |
 
-### Local models
+<a id="local-models"></a>
+### Local models & runtimes
+
+Licenses vary and can differ between code and weights. Check the original terms before use.
+
+#### General models
 
 | Type | Project | What it does | Source |
 |---|---|---|---|
 | Alternative | [OpenJev (DiffusionGemma)](https://github.com/razorback16/openjev) | Different open model with a typed-decision server | Other model |
-| Alternative | [OpenJev SGLang](https://github.com/ekzhang/openjev-sglang) | Prefill/logit-based decisions using open models | Other model |
-| Alternative | [Jevify](https://github.com/fidecastro/jevify) | Local-model adapter; compare the same held-out cases | Other model |
 | Alternative | [jevlike](https://github.com/vinnylarouge/jevlike) | Train a small option scorer; includes Doom and chess examples. | README |
 | Alternative | [Jev on a laptop](https://github.com/rorshopping/jev-on-a-laptop) | Try local typed decisions and compare models on Apple Silicon. | Report |
 | Alternative | [Qwen-2.5-1B-RLCD](https://huggingface.co/harshatheg/Qwen-2.5-1B-RLCD) | MLX parallel decision engine; this snapshot contains no weight files. | Model card |
@@ -161,10 +217,42 @@ Community demos and an illustrated guide. Click a preview for the original; thes
 | Alternative | [LFM2.5-2.6B-RLCD](https://huggingface.co/monotykamary/LFM2.5-2.6B-RLCD) | Larger Liquid-model decision variant; check its model license. | Model card |
 | Alternative | [Verdict / rlcd-modernbert-151m](https://github.com/Heman10x-NGU/Verdict-open-jev) | ModernBERT decision model with evaluation and browser examples. | README |
 | Alternative | [jevos](https://github.com/feder-cr/jev) | Yes/no-only, Jev-compatible API; a 1B model (MiniCPM) cut to 17 layers, CPU-only GGUF, 619 MB. | README |
-| Alternative | [VideoJev](https://github.com/MCG-NJU/VideoJev) | Temporal grounding and video QA through candidate scoring over a shared video prefix; 4B and 35B-A3B weights. | Paper |
 | Alternative | [JevAlt](https://github.com/mertkayacs/jevalt) | Three open 4B decision models for English, Turkish and German behind a Jev-compatible `/v1/systemone` server; the Q4_K_M build runs on a CPU in about 3 GB of RAM. | README |
+| Model | [JevK5](https://github.com/allebee/jevk5) | 4B and 9B Qwen3.5 models distilled for typed decisions; self-hosted `/v1/systemone` server | README |
+| Model | [Mica](https://github.com/akivet/Mica) | 4B decision model for long inputs in English, Korean and Chinese, with an HTTP server | README |
+| Model | [OneJev](https://github.com/OmniJev/OneJev) | Multimodal models from 0.8B to 31B for questions about screens, photos, video and text | README |
+| Model | [Groot 1](https://github.com/leofmarciano/groot) | 482M mmBERT ensemble for long context, with a smaller single-model version | README |
+| Model | [Xevn](https://github.com/Nhahan/Xevn) | 4B model trained for Korean; MLX builds from 3-bit to 16-bit | README |
+| Model | [jeff](https://github.com/logan-markewich/jeff) | Self-hosted server on the 400M GLiFormer; the author reports weaker reasoning than Jev | README |
+| Vision | [Fovea-4B](https://github.com/Sivasuthan9/fovea) | Image decisions over photos, documents, charts and screenshots | README |
 
+#### Audio, vision & medical
+
+| Type | Project | What it does | Source |
+|---|---|---|---|
+| Alternative | [VideoJev](https://github.com/MCG-NJU/VideoJev) | Temporal grounding and video QA through candidate scoring over a shared video prefix; 4B and 35B-A3B weights. | Paper |
+| Audio | [Qwen-Audio-Jev](https://github.com/QwenAudio/Qwen-Audio-Jev) | Choice, yes/no and rating questions about audio; weights are non-commercial (CC BY-NC-SA) | README |
+| Audio | [Optio-Audio-Jev](https://github.com/idiap/optio-audio-jev) | Two open audio decision models with serving, fine-tuning and training code | README |
+| Vision | [EO-Jev](https://github.com/mbzuai-oryx/EO-Jev) | Decision model fine-tuned for satellite and Earth-observation images | README |
+| Medical | [MedJev](https://github.com/zfkarl/MedJev) | Research model that scores answers to medical-image questions; not a diagnostic tool | README |
+
+#### Runtimes & servers
+
+| Type | Project | What it does | Source |
+|---|---|---|---|
+| Alternative | [OpenJev SGLang](https://github.com/ekzhang/openjev-sglang) | Prefill/logit-based decisions using open models | Other model |
+| Alternative | [Jevify](https://github.com/fidecastro/jevify) | Local-model adapter; compare the same held-out cases | Other model |
+| Runtime | [Ollaya](https://github.com/ollaya-dev/ollaya) | Pull and serve open decision models by name; each model keeps its own license | README |
+| Runtime | [Flide](https://github.com/OmniJev/Flide) | Inference engine that shares one input across many questions; serves `/v1/systemone` | README |
+| Runtime | [sys1](https://github.com/alvarobartt/sys1) | Rust server for ModernBERT and Qwen3.5 decision models on CPU, Metal or CUDA | README |
+| Runtime | [ippon](https://github.com/sqwishai/ippon) | Runs text, image, audio and video decision models on Apple Silicon | README |
+| Runtime | [dohnuts.cpp](https://github.com/DreamBlooms/dohnuts.cpp) | C++ CPU inference built on llama.cpp; the Dohnuts weights are non-commercial (CC BY-NC-SA) | README |
+| Runtime | [Laya Server](https://github.com/1Panel-dev/laya-server) | Docker image with a web interface and Jev-compatible API for Laya | README |
+
+<a id="tools"></a>
 ### Tools & resources
+
+#### Developer tools
 
 | Type | Project | What it does | Source |
 |---|---|---|---|
@@ -173,25 +261,76 @@ Community demos and an illustrated guide. Click a preview for the original; thes
 | CLI | [SemDecide](https://github.com/sharziki/semdecide) | Semantic predicates and JSONL shell pipelines | README |
 | CLI | [Supercov](https://github.com/supercorp-ai/supercov) | Coverage, security and code quality for coding agents: Jev checks each source file so the agent knows what to fix first | README |
 | Skills | [jev-skill-gate](https://github.com/ShivamPansuriya/jev-skill-gate) | Select relevant skills; check what becomes hidden | README |
+| Resource | [prompt2jev](https://github.com/sumleo/prompt2jev) | Turn a prompt into typed questions and calling code. | README |
+| Skills | [jev-skill-router](https://github.com/shimo4228/jev-skill-router) | Claude Code hook; Jev suggests a skill per prompt. Author ran shadow mode one week (28/539 suggestions followed), then removed it. | README |
+| Resource | [jev-research-pipeline](https://github.com/shimo4228/jev-research-pipeline) | Daily research note; Jev judges which new papers and repos match your open questions, an LLM writes the note. | README |
+| Skills | [TypeSafe Agent Skills](https://github.com/typesafe-ai/skills) | Official skill for designing TypeSafe integrations and state/question inputs | README |
+| Skills | [Building with Jev](https://github.com/dbreunig/building-with-jev-skill) | Agent skill for writing questions, setting thresholds and fixing weak ones; no license file listed | README |
+| MCP | [jev-code](https://github.com/FrancoisChastel/jev-code) | Classify, check, score and rank tools for Claude Code, Codex, Pi and OpenCode | README |
+| Evals | [jevals](https://github.com/openlayer-ai/jevals) | Agent evals and guardrails: all questions about one trace go in one request | README |
+| Guardrail | [Decision Model Guard](https://github.com/patronus-protect/decision-model-guard) | Scans untrusted text for content that steers a decision model, and measures robustness | README |
+| SDK | [advocaat](https://github.com/pithings/advocaat) | Small TypeScript client that returns probabilities, choices and scores in one request | README |
+| SDK | [AnyDecisionModel](https://github.com/mattt/AnyDecisionModel) | Swift package for typed decisions with Jev or local MLX models | README |
+| SDK | [ruby_decision_model](https://github.com/obie/ruby_decision_model) | Ruby client with one interface across decision models | README |
+
+#### Learning & evaluation
+
+| Type | Project | What it does | Source |
+|---|---|---|---|
 | Cascade | [Jev + Kimi fraud experiment](https://madewithjev.com/) | Fast screening, then review uncertain email cases | Directory |
 | Learn | [TypeSafe AI Playground](https://github.com/TypeSafeAI/typesafe-playground) | Community playground; distinguish mock and live | README |
 | Learn | [Jev Explained](https://github.com/davila7/jev-explained) | Small examples to modify with an agent | README |
 | Report | [jev-evaluation](https://github.com/willkelly/jev-evaluation) | Adversarial cases, calibration and batching experiments | Report |
 | Report | [PrimeLine comparison](https://primeline.cc/blog/typesafe-jev-pre-registered-test) | Task-dependent results with important labeling caveats | Report |
 | Report | [LangChain Jev-as-a-Judge](https://www.langchain.com/blog/jev-agent-evals-langsmith) | Judge consistency, quality, latency and cost | Report |
-| Report | [Jev in the Wild: A Data-Driven Analysis of the Jev Model's Functionality, Applications and Ecosystem](https://arxiv.org/abs/2609.30216) | First data-driven Jev application ecosystem survey and analysis: 2,170 public GitHub projects, early growth, application domains, and decision-use patterns. | Paper |
 | Methods | [HarmBench](https://github.com/centerforaisafety/HarmBench) | Separate test generation, target completion and scoring | Method |
 | Methods | [PAIR](https://github.com/patrickrchao/JailbreakingLLMs) | Authorized iterative red-team methodology, not a Jev app | Method |
 | Methods | [AgentDojo](https://github.com/ethz-spylab/agentdojo) | Agent injection evaluation with task outcomes | Method |
+| Learn | [Jev, job by job](https://github.com/WeBuildDatabases/jev-job-by-job) | Field guide to the official cookbooks with 307 tested examples and saved results | README |
+| Benchmark | [HarnessJevBench](https://github.com/agentscope-ai/HarnessJevBench) | 325 tasks at the decision points of agent harnesses | README |
+| Benchmark | [cyber-jev-bench](https://github.com/inclusionAI/cyber-jev-bench) | Cybersecurity decision leaderboards for text and vision; test items stay private | README |
+| Survey | [REAL_JEV](https://github.com/OmniAI-Lab-CUHKSZ/REAL_JEV) | Survey of Jev-like models with the JevLimit benchmark and a paper list | README |
+
+#### Directories
+
+| Type | Project | What it does | Source |
+|---|---|---|---|
 | Directory | [Made with Jev](https://madewithjev.com/) | Projects, apps, articles and author-reported demonstrations | Directory |
 | Directory | [Awesome Jev (kraayenjon)](https://github.com/kraayenjon/awesome-jev) | Companion list of projects and implementation patterns | README |
 | Directory | [Awesome Jev (Anil-matcha)](https://github.com/Anil-matcha/awesome-jev-by-typesafe) | More projects and community discovery | Directory |
 | Directory | [LINUX DO / QianCheng](https://linux.do/t/topic/2919004) | 39-use-case roundup with original-post links | Roundup |
 | Directory | [laya.tools](https://laya.tools) | Projects built on Laya, the open Jev alternative, by platform and use case, plus a Laya vs Jev comparison | Directory |
 | Resource | [Awesome Jev (OmniJev)](https://github.com/OmniJev/awesome-jev-gallery) | Browse open models, projects and independent evaluations. | Directory |
-| Resource | [prompt2jev](https://github.com/sumleo/prompt2jev) | Turn a prompt into typed questions and calling code. | README |
-| Skills | [jev-skill-router](https://github.com/shimo4228/jev-skill-router) | Claude Code hook; Jev suggests a skill per prompt. Author ran shadow mode one week (28/539 suggestions followed), then removed it. | README |
-| Resource | [jev-research-pipeline](https://github.com/shimo4228/jev-research-pipeline) | Daily research note; Jev judges which new papers and repos match your open questions, an LLM writes the note. | README |
+| Directory | [Awesome Jev (heyjunpenn)](https://github.com/heyjunpenn/awesome-jev) | Dated snapshot of 997 projects, each with the decision Jev makes | README |
+
+<a id="papers"></a>
+### Papers
+
+Findings are the authors' own, mostly from preprints. We have not reproduced them. [JevGPT](#apps) and [VerdictAD](#apps) are listed under Apps.
+
+| Topic | Paper | Finding | Source |
+|---|---|---|---|
+| Report | [Jev in the Wild: A Data-Driven Analysis of the Jev Model's Functionality, Applications and Ecosystem](https://arxiv.org/abs/2609.30216) | First data-driven Jev application ecosystem survey and analysis: 2,170 public GitHub projects, early growth, application domains, and decision-use patterns. | Paper |
+| Benchmark | [Evaluating and Benchmarking the System One Model Jev](https://arxiv.org/abs/2609.37647) | 37 datasets: Jev 1.13 beats Qwen3.8-27B on 27; choice probabilities are well calibrated, yes/no needs a tuned threshold | Paper |
+| Benchmark | [General Decision Models: Benchmarking and Insights Beyond Jev](https://arxiv.org/abs/2610.03935) | 11,257 bilingual items: strong when the evidence is given, weaker on specialist knowledge and long multi-step tasks | Paper |
+| Benchmark | [OmniDecisionBench](https://arxiv.org/abs/2611.28924) | 45 multimodal datasets: Jev 1.14 leads discrete tasks; general vision models do better on grading and locating boxes | Paper |
+| Benchmark | [XDecideBench](https://arxiv.org/abs/2611.01370) | 122 languages: English results and thresholds do not transfer reliably | Paper |
+| Judging | [To Jev or Not to Jev: When Can System-1 Decision Models Replace LLM Judges?](https://arxiv.org/abs/2611.00505) | Five of 14 decision models match GPT-5.6 without reasoning on five judging benchmarks | Paper |
+| Calibration | [When Can You Trust a Jev Probability?](https://arxiv.org/abs/2612.07552) | Jev and other decision models stay confident even when the evidence is removed | Paper |
+| Limits | [What Can't Jev Decide?](https://arxiv.org/abs/2610.24929) | Accuracy drops when the answer needs intermediate steps, such as tracking many updates to one record | Paper |
+| Reliability | [Type-Safe Is Not Error-Free](https://arxiv.org/abs/2609.26758) | Models can follow an option's name over its definition; a [second study](https://arxiv.org/abs/2610.02586) traces this to prompt rendering in open models | Paper |
+| Reliability | [JevOut: Natural Context Can Flip Decision Models](https://arxiv.org/abs/2609.30243) | Ordinary-looking background text redirected 61–73% of initially correct decisions | Paper |
+| Bias | [Are AI Decision Models Biased? A Case Study of Jev](https://arxiv.org/abs/2610.19619) | 41,500 responses: irrelevant numbers and option order shift Jev's judgments | Paper |
+| Security | [Decision Hijacking](https://arxiv.org/abs/2609.28613) | Injected text shifts probabilities but rarely makes Jev pick the attacker's action | Paper |
+| Security | [Cheap to Adapt, Easy to Attack](https://arxiv.org/abs/2612.16507) | Image attacks built on a public sibling model flip 56% of correct decisions in private ones | Paper |
+| Security | [Evaluating Jev for LLM Moderation and Cascaded Guardrails](https://arxiv.org/abs/2612.07408) | Beats Llama Guard 4 by about 9 F1 points on harm classification, but over-flags hard benign prompts | Paper |
+| Agents | [Good Judgment, Bad Advice](https://arxiv.org/abs/2610.24649) | Jev checkpoints raised a terminal agent's cost by 19% with no gain in pass rate | Paper |
+| Agents | [JevAgentHarness](https://arxiv.org/abs/2610.21412) | Delegating tool choice without a fitted confidence threshold cut success by 19 points | Paper |
+| Agents | [Learning to Formalize](https://arxiv.org/abs/2610.36595) | Better candidate actions raised Jev's robot-task success from 11% to 46.5% | Paper |
+| Agents | [JevAgent](https://arxiv.org/abs/2612.26255) | Trains a vision-language decision model to pick actions in games and mobile apps; [code](https://github.com/taoszhang/JevAgent) | Paper |
+| Agents | [GUI-JEV](https://arxiv.org/abs/2611.35786) | Predicts desktop actions directly from screenshots; [code and benchmark](https://github.com/XD111ds/GUI-JEV-REPO) | Paper |
+| Models | [Small Heads, Strong Decisions](https://arxiv.org/abs/2611.15592) | Backbone size matters more than a complex decision head | Paper |
+| Models | [LLM-as-Jev](https://arxiv.org/abs/2610.02076) | A 4B general LLM can match Jev-style models built on the same backbone without training | Paper |
 
 [New project checks](skills/jev/references/intake-2026-09-22.md) · [Earlier sources](skills/jev/references/ecosystem.md)
 
