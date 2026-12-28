@@ -14,12 +14,12 @@
 
 <a id="overview"></a>
 Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
-这里有 **72 个项目与资料入口、5 个技能、108 个场景**，以及 14 组已记录的输入输出。
+这里有 **143 个项目、论文与资料入口、5 个技能、108 个场景**，以及 14 组已记录的输入输出。
 
 <a id="contents"></a>
 | [项目](#projects) | [技能](#skills) | [用法](#catalog) |
 |---|---|---|
-| 看 Demo、应用和本地模型 | 安装技能，按任务选择 | 找场景，改模板，看输入输出 |
+| 看 Demo、应用、本地模型和论文 | 安装技能，按任务选择 | 找场景，改模板，看输入输出 |
 
 第一次来？[把安装提示词发给 Agent](#install)。已有安装？[让 Agent 更新](#update)。
 [更新记录](docs/updates/README.md) · [贡献指南](CONTRIBUTING.md#中文)
@@ -51,6 +51,8 @@ Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
 ## 项目
 
 社区项目与我们的技能分开展示。收录不代表已安装或实测；替代实现不是官方 Jev，也不会自动接入。
+
+**快速查找：** [演示](#showcase) · [应用](#apps)（54）· [本地模型](#local-models)（32）· [工具](#tools)（36）· [论文](#papers)（21）
 
 <a id="showcase"></a>
 ### 演示
@@ -104,9 +106,15 @@ Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
 
 [素材来源](docs/media/README.md) · 还可以看：[语义 ⌘F](#sc-semantic-find)、[剧情监测](#sc-story-sensors)。
 
-**9 月 20 日新收录：** 语义查找、赞助口播、剧情监测、MIDI 编排、本地模型对照。[调研记录 →](docs/updates/2026-09-20.md)
+**12 月 28 日新收录：** 21 个应用、17 个本地模型与运行时、13 个工具、20 篇论文。[更新内容 →](docs/updates/2026-12-28.md) · [9 月 20 日记录](docs/updates/2026-09-20.md)
 
+<a id="apps"></a>
 ### 应用
+
+[浏览器与桌面](#apps-browser) · [编程 Agent](#apps-coding) · [搜索、数据与调研](#apps-search) · [日常与内容](#apps-everyday) · [游戏与创意](#apps-games)
+
+<a id="apps-browser"></a>
+#### 浏览器与桌面
 
 | 类型 | 项目 | 可以做什么 | 来源 |
 |---|---|---|---|
@@ -114,8 +122,18 @@ Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
 | Browser | [WebMCP / WindTunnel](https://github.com/nekuda-ai/WindTunnel) | 网站工具选择与浏览器评测 | 报告 |
 | Browser | [Stagehand + Jev](https://x.com/kylejeong/status/2101046888468553855) | 接进 act / observe / extract | 作者原帖 |
 | Browser | [Jev Browser Use](https://github.com/wy-coliney/jev-browser-use) | Codex 输入并验证，Jev 选控件 | README |
-| 调研 | [Jev Social](https://github.com/socai-io/jev-social) | Jev 选择受限的社交浏览器动作，socai CLI 在用户已登录的 Chrome 中执行并保留来源链接证据 | README |
 | Desktop | [Jev Desktop](https://github.com/yikangy873-gif/jev-desktop) | 已有 Codex CUA 环境里的受限控件选择 | README |
+| Browser | [jev-voice-browser](https://github.com/moritzkremb/jev-voice-browser) | 用语音控制 Playwright 浏览器，边听边判断意图和目标 | README |
+| Browser | [jev-browser (Ying-Kai-Liao)](https://github.com/Ying-Kai-Liao/jev-browser) | LLM 通过 MCP 规划，Jev 选元素、动作和取值，Playwright 执行 | README |
+| Desktop | [jevdrive](https://github.com/awesamarth/jevdrive) | 通过 Cua Driver 替 Agent 操作电脑；macOS，早期版本 | README |
+| 测试 | [jev-ui-test](https://github.com/buer2233/jev-ui-test) | 自然语言写 UI 用例，pytest 执行；Jev 给候选元素打分，断言留在代码里 | README |
+| 测试 | [Decisium](https://github.com/andletenkov/decisium) | 用英文 Gherkin 步骤测真实浏览器，录制后回放不再调用模型 | README |
+
+<a id="apps-coding"></a>
+#### 编程 Agent
+
+| 类型 | 项目 | 可以做什么 | 来源 |
+|---|---|---|---|
 | Agent | [Jev Codex Router](https://github.com/0xNatoshi/jev-codex-router) | 逐轮选模型档位，先看影子模式 | README |
 | Agent | [Codex Jev Router (suenot)](https://github.com/suenot/codex-jev-router) | 根据任务摘要选择 Codex 子代理模型与推理档位；本地置信度门槛未通过时回退到 Sol | README |
 | Context | [winnow](https://github.com/GhalebDweikat/winnow) | 可恢复的工具结果裁剪 | README |
@@ -125,6 +143,18 @@ Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
 | Context | [compact-adviser](https://github.com/kunchenguid/compact-adviser) | 判断压缩时机，不是删哪些内容 | README |
 | Agent | [pi-warden](https://github.com/DevMortimer/pi-warden) | 检查跑偏、循环与无证据的完成声明 | README |
 | Security | [jev-shield (caiovicentino)](https://github.com/caiovicentino/jev-shield) | MCP 语义筛查，不是安全边界 | README |
+| Agent | [Canny](https://github.com/qkal/Canny) | Claude Code 和 Codex 钩子：没有通过的检查就不许说“完成”，Jev 只提供建议 | README |
+| Agent | [pi-jev](https://github.com/y0usaf/pi-jev) | Pi Agent 执行 bash、写入和编辑前先判断一次 | README |
+| Context | [jev-pruner](https://github.com/tamaratran/jev-pruner) | 主模型读取前裁剪过长的 Bash 输出，短输出原样通过 | README |
+| Skills | [SkillRanker](https://github.com/Dicklesworthstone/skillranker) | 按下一步任务给 Agent 技能排序的 Rust CLI；许可为 MIT 加附加条款，使用前先读 | README |
+| Review | [jev-lint](https://github.com/ckorhonen/jev-lint) | Agent 每次写完文件，立即按自然语言写的团队规则检查 | README |
+
+<a id="apps-search"></a>
+#### 搜索、数据与调研
+
+| 类型 | 项目 | 可以做什么 | 来源 |
+|---|---|---|---|
+| 调研 | [Jev Social](https://github.com/socai-io/jev-social) | Jev 选择受限的社交浏览器动作，socai CLI 在用户已登录的 Chrome 中执行并保留来源链接证据 | README |
 | Data | [pg-jev](https://github.com/realZachi/pg-jev) | 语义 SQL 扩展，需要 plpython3u / 超级用户 | README |
 | Data | [jevql](https://github.com/kylemclaren/jevql) | CLI 语义判断加普通 Postgres 查询 | README |
 | Search | [jevsearch](https://github.com/kylemclaren/jevsearch) | shadcn ⌘K 站内搜索：先出关键词结果，再用一次 Jev 调用重排前 20 条 | README |
@@ -132,25 +162,51 @@ Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
 | Research | [1kpapers](https://www.1kpapers.com/) | 论文浏览：生成模型写摘要，Jev 选主题 | 目录线索 |
 | Research | [JevGPT](https://github.com/sunyasheng/JevGPT) | 论文《[JevGPT: Thinking Fast and Slow in Autonomous Research](https://arxiv.org/abs/2610.18272)》的研究 Agent：GPT-5.5 负责规划研究、整合结论；在 BrowseComp-Plus 问答中，Jev 用 Choice 定位答案所在行、用 Noul 判断每个文档区域是否涉及所需信息，并行处理大量文档；代码把原文段落交回 GPT。附 BrowseComp-Plus 与 NeuCLIRBench 复现代码 | 论文 |
 | Research | [VerdictAD](https://github.com/sgstq0811/VerdictAD-Jev-AD) | 少样本工业异常检测：Clef-Flash 9B 对图像局部窗口做 Noul 判断，用来重新加权现有检测器的异常图。 | 论文 |
+| Search | [jgrep](https://github.com/keltokhy/jgrep) | 用描述代替正则的 grep：每行问一次是或否，支持文件和管道 | README |
+| Search | [sys1grep](https://github.com/uehaj/sys1grep) | 跨语言按含义查找文本行，可用 AND、OR、NOT 组合 | README |
+| Search | [jev-reranker](https://github.com/shinpr/jev-reranker) | 给检索结果重排，去掉没有可用证据的文档；输入输出都是 JSON | README |
+| Data | [neo4jev](https://github.com/jexp/neo4jev) | 在 Neo4j 图上逐跳选择下一条关系，配合束搜索 | README |
+| Data | [jev-curate](https://github.com/AkashPriyadarshii/jev-curate) | 筛选 Parquet 或 JSONL 数据集并逐行评分；测试版 | README |
+
+<a id="apps-everyday"></a>
+#### 日常与内容
+
+| 类型 | 项目 | 可以做什么 | 来源 |
+|---|---|---|---|
 | Inbox | [500 / 1,500-email demos](https://madewithjev.com/builds/inbox-triage-1500-emails) | 批量邮件分类，吞吐量不代表准确率 | 目录线索 |
 | Messaging | [Jev Chat Assistant](https://github.com/jev-chat/jev-chat-jarvis) | 安卓悬浮窗：Jev 判断 QQ / X / 飞书当前对话的意图、危险等级和下一步动作，并给 3 条起草好的候选回复排序；应用只填入、不代发 | README |
 | Content | [724-ad teardown](https://x.com/TheMattBerman/status/2100654891756589230) | 每条广告多维判断，再汇总对比 | 作者原帖 |
 | Content | [SuperX draft scoring](https://x.com/robj3d3/status/2100722975645598191) | 用标准审稿，不保证传播效果 | 目录线索 |
 | Video | [Sponsor Skipper](https://github.com/trungdq88/youtube-sponsor-detection) | 把转写窗口变成赞助口播时间段 | README |
 | UI | [jev-ui (etweisberg)](https://github.com/etweisberg/jev-ui) | 选择已有 React 视图与可选提示 | README |
+| 家居 | [Jev for Home Assistant](https://github.com/AboveColin/HA-Jev) | 把关于家里的问题变成 Home Assistant 传感器和自动化动作 | README |
+| 家居 | [Gut Check](https://github.com/funkadelic/ha-gutcheck) | 每周检查 Home Assistant 配置，拿不准的不动 | README |
+| UI | [Shapeshift](https://github.com/anishfn/shapeshift) | 一个输入框，边打字边变成计时器、清单或投票等卡片；默认离线 | README |
+| Browser | [TypeSafe Fun AdBlocker](https://github.com/realZachi/typesafe-adblock) | 逐个判断网页元素是不是广告的 Chrome 演示；作者说明它不是真正的广告拦截器 | README |
+
+<a id="apps-games"></a>
+#### 游戏与创意
+
+| 类型 | 项目 | 可以做什么 | 来源 |
+|---|---|---|---|
 | Music | [Jevthoven](https://github.com/cocktailpeanut/jevthoven) | 选择音乐部件，代码生成可编辑 MIDI | README |
 | Game | [Jev Tetris](https://github.com/thelau/jev-tetris) | 合法落点与简单基线对照 | README |
 | Game | [typesafe-mario](https://github.com/fhshaik/typesafe-mario) | 从结构化模拟器状态里选控制动作 | README |
 | Language | [Probably](https://x.com/southpolesteve/status/2100767781868150938) | 语义控制流玩具，每个循环要设上限 | 作者原帖 |
 | 应用 | [Doom & Wikiracing](https://typesafe.ai/blog/introducing-system-one-models-and-jev) | 官方游戏演示；该页面未给出独立源码仓库。 | Author demo |
+| 机器人 | [jev-drone](https://github.com/RomanSlack/jev-drone) | MuJoCo 无人机闯关：传统视觉整理场景，Jev 选择动作 | README |
+| 机器人 | [jev drone cam](https://github.com/twidtwid/jev-dronecam) | 模拟无人机用 Box 问题在房间里找到照片中的位置 | README |
 
-### 本地模型
+<a id="local-models"></a>
+### 本地模型与运行时
+
+各项目许可不同，代码和权重也可能不一样，使用前请查看原始条款。
+
+#### 通用模型
 
 | 类型 | 项目 | 可以做什么 | 来源 |
 |---|---|---|---|
 | Alternative | [OpenJev (DiffusionGemma)](https://github.com/razorback16/openjev) | 另一种开放模型的类型化决策服务 | 其他模型 README |
-| Alternative | [OpenJev SGLang](https://github.com/ekzhang/openjev-sglang) | 基于开放模型 prefill / logits 的决策 | 其他模型 README |
-| Alternative | [Jevify](https://github.com/fidecastro/jevify) | 本地模型适配器，应用相同留出集比较 | 其他模型 README |
 | 本地模型 | [jevlike](https://github.com/vinnylarouge/jevlike) | 训练小型选项评分模型，带 Doom 和国际象棋示例。 | README |
 | 本地模型 | [Jev on a laptop](https://github.com/rorshopping/jev-on-a-laptop) | 在 Apple Silicon 上试用结构化决策、对比本地模型。 | Report |
 | 本地模型 | [Qwen-2.5-1B-RLCD](https://huggingface.co/harshatheg/Qwen-2.5-1B-RLCD) | MLX 并行决策引擎；本次核查的版本不含权重文件。 | Model card |
@@ -161,10 +217,42 @@ Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
 | 本地模型 | [LFM2.5-2.6B-RLCD](https://huggingface.co/monotykamary/LFM2.5-2.6B-RLCD) | 较大的 Liquid 决策模型变体，使用前查看模型许可。 | Model card |
 | 本地模型 | [Verdict / rlcd-modernbert-151m](https://github.com/Heman10x-NGU/Verdict-open-jev) | ModernBERT 决策模型，带评测和浏览器示例。 | README |
 | 本地模型 | [jevos](https://github.com/feder-cr/jev) | 只支持是非判断，兼容 Jev API；一个 1B 模型（MiniCPM）裁剪至 17 层，纯 CPU GGUF，619 MB。 | README |
-| 本地模型 | [VideoJev](https://github.com/MCG-NJU/VideoJev) | 在共享视频前缀上对候选项评分，统一时序定位与多选视频问答；提供 4B 和 35B-A3B 权重。 | 论文 |
 | 本地模型 | [JevAlt](https://github.com/mertkayacs/jevalt) | 英语、土耳其语、德语三个开源 4B 决策模型，提供兼容 Jev 的 `/v1/systemone` 服务；Q4_K_M 量化版在 CPU 上约需 3 GB 内存。 | README |
+| 模型 | [JevK5](https://github.com/allebee/jevk5) | 基于 Qwen3.5 蒸馏的 4B 和 9B 决策模型，可自托管 `/v1/systemone` 服务 | README |
+| 模型 | [Mica](https://github.com/akivet/Mica) | 适合长输入的 4B 决策模型，支持英、韩、中文，附 HTTP 服务 | README |
+| 模型 | [OneJev](https://github.com/OmniJev/OneJev) | 0.8B 到 31B 的多模态模型，可判断截图、照片、视频和文本 | README |
+| 模型 | [Groot 1](https://github.com/leofmarciano/groot) | 482M 的 mmBERT 双模型组合，面向长上下文，另有更小的单模型版 | README |
+| 模型 | [Xevn](https://github.com/Nhahan/Xevn) | 面向韩语训练的 4B 模型，提供 3-bit 到 16-bit 的 MLX 版本 | README |
+| 模型 | [jeff](https://github.com/logan-markewich/jeff) | 基于 400M GLiFormer 的自托管服务；作者说明推理类任务弱于 Jev | README |
+| 视觉 | [Fovea-4B](https://github.com/Sivasuthan9/fovea) | 对照片、文档、图表和截图做判断 | README |
 
+#### 音频、视觉与医学
+
+| 类型 | 项目 | 可以做什么 | 来源 |
+|---|---|---|---|
+| 本地模型 | [VideoJev](https://github.com/MCG-NJU/VideoJev) | 在共享视频前缀上对候选项评分，统一时序定位与多选视频问答；提供 4B 和 35B-A3B 权重。 | 论文 |
+| 音频 | [Qwen-Audio-Jev](https://github.com/QwenAudio/Qwen-Audio-Jev) | 针对音频的选择、是非和评分；权重限非商业使用（CC BY-NC-SA） | README |
+| 音频 | [Optio-Audio-Jev](https://github.com/idiap/optio-audio-jev) | 两个开放的音频决策模型，附部署、微调和训练代码 | README |
+| 视觉 | [EO-Jev](https://github.com/mbzuai-oryx/EO-Jev) | 针对卫星和对地观测图像微调的决策模型 | README |
+| 医学 | [MedJev](https://github.com/zfkarl/MedJev) | 给医学图像问题的候选答案打分的研究模型，不是诊断工具 | README |
+
+#### 运行时与服务
+
+| 类型 | 项目 | 可以做什么 | 来源 |
+|---|---|---|---|
+| Alternative | [OpenJev SGLang](https://github.com/ekzhang/openjev-sglang) | 基于开放模型 prefill / logits 的决策 | 其他模型 README |
+| Alternative | [Jevify](https://github.com/fidecastro/jevify) | 本地模型适配器，应用相同留出集比较 | 其他模型 README |
+| 运行时 | [Ollaya](https://github.com/ollaya-dev/ollaya) | 按名称下载并运行开放决策模型，各模型许可不同 | README |
+| 运行时 | [Flide](https://github.com/OmniJev/Flide) | 多个问题共用一次输入计算的推理引擎，提供 `/v1/systemone` 服务 | README |
+| 运行时 | [sys1](https://github.com/alvarobartt/sys1) | 用 Rust 写的服务，在 CPU、Metal 或 CUDA 上运行 ModernBERT 和 Qwen3.5 决策模型 | README |
+| 运行时 | [ippon](https://github.com/sqwishai/ippon) | 在 Apple Silicon 上运行文本、图像、音频和视频决策模型 | README |
+| 运行时 | [dohnuts.cpp](https://github.com/DreamBlooms/dohnuts.cpp) | 基于 llama.cpp 的 C++ CPU 推理；Dohnuts 权重限非商业使用（CC BY-NC-SA） | README |
+| 运行时 | [Laya Server](https://github.com/1Panel-dev/laya-server) | Laya 的 Docker 镜像，带网页界面和兼容 Jev 的 API | README |
+
+<a id="tools"></a>
 ### 工具与资源
+
+#### 开发工具
 
 | 类型 | 项目 | 可以做什么 | 来源 |
 |---|---|---|---|
@@ -173,25 +261,76 @@ Jev 负责选择、分类和评分，Agent 负责提供证据和执行。
 | CLI | [SemDecide](https://github.com/sharziki/semdecide) | 语义谓词与 JSONL 管道 | README |
 | CLI | [Supercov](https://github.com/supercorp-ai/supercov) | 给编程 Agent 的测试覆盖率、安全与代码质量：Jev 检查每个源文件，Agent 就知道先修什么 | README |
 | Skills | [jev-skill-gate](https://github.com/ShivamPansuriya/jev-skill-gate) | 筛相关技能，检查被隐藏的能力 | README |
+| 工具与资源 | [prompt2jev](https://github.com/sumleo/prompt2jev) | 把 Prompt 转成结构化问题和调用代码。 | README |
+| Skills | [jev-skill-router](https://github.com/shimo4228/jev-skill-router) | Claude Code 钩子：Jev 按提示词推荐技能并记录。作者影子模式运行一周（539 次推荐中采纳 28 次），之后移除。 | README |
+| 工具与资源 | [jev-research-pipeline](https://github.com/shimo4228/jev-research-pipeline) | 每日研究笔记：Jev 判断哪些新论文和仓库与你的待解问题相关，LLM 生成笔记。 | README |
+| Skills | [TypeSafe Agent Skills](https://github.com/typesafe-ai/skills) | TypeSafe 官方技能，帮 Agent 设计接入方式、状态和问题 | README |
+| Skills | [Building with Jev](https://github.com/dbreunig/building-with-jev-skill) | 教 Agent 写问题、定阈值、修正效果差的问题；仓库未标明许可 | README |
+| MCP | [jev-code](https://github.com/FrancoisChastel/jev-code) | 给 Claude Code、Codex、Pi 和 OpenCode 的分类、检查、评分和排序工具 | README |
+| 评测 | [jevals](https://github.com/openlayer-ai/jevals) | Agent 评测与护栏：同一条轨迹的所有问题合并成一次请求 | README |
+| 护栏 | [Decision Model Guard](https://github.com/patronus-protect/decision-model-guard) | 扫描不可信文本里诱导决策模型的内容，并测量模型的稳健性 | README |
+| SDK | [advocaat](https://github.com/pithings/advocaat) | 小型 TypeScript 客户端，一次请求拿到概率、选项和评分 | README |
+| SDK | [AnyDecisionModel](https://github.com/mattt/AnyDecisionModel) | Swift 决策库，可用 Jev 或本地 MLX 模型 | README |
+| SDK | [ruby_decision_model](https://github.com/obie/ruby_decision_model) | Ruby 客户端，用同一套接口调用不同决策模型 | README |
+
+#### 学习与评测
+
+| 类型 | 项目 | 可以做什么 | 来源 |
+|---|---|---|---|
 | Cascade | [Jev + Kimi fraud experiment](https://madewithjev.com/) | 先快速筛查，再复核不确定邮件 | 目录线索 |
 | Learn | [TypeSafe AI Playground](https://github.com/TypeSafeAI/typesafe-playground) | 社区 Playground，区分模拟和真实调用 | README |
 | Learn | [Jev Explained](https://github.com/davila7/jev-explained) | 让 Agent 改写的小例子 | README |
 | Report | [jev-evaluation](https://github.com/willkelly/jev-evaluation) | 对抗样例、校准和批量判断实验 | 报告 |
 | Report | [PrimeLine comparison](https://primeline.cc/blog/typesafe-jev-pre-registered-test) | 任务依赖的结果，注意标签来源限制 | 报告 |
 | Report | [LangChain Jev-as-a-Judge](https://www.langchain.com/blog/jev-agent-evals-langsmith) | 比较判分一致性、质量、延迟和成本 | 报告 |
-| Report | [Jev in the Wild: A Data-Driven Analysis of the Jev Model's Functionality, Applications and Ecosystem](https://arxiv.org/abs/2609.30216) | 首个基于数据的 Jev 应用生态综述与分析：覆盖 2,170 个公开 GitHub 项目，记录早期增长、应用领域与决策用途分布。 | 论文 |
 | Methods | [HarmBench](https://github.com/centerforaisafety/HarmBench) | 分离样例生成、目标输出与评测 | 方法参考 |
 | Methods | [PAIR](https://github.com/patrickrchao/JailbreakingLLMs) | 授权迭代红队方法，不是 Jev 应用 | 方法参考 |
 | Methods | [AgentDojo](https://github.com/ethz-spylab/agentdojo) | 结合任务结果的 Agent 注入评测 | 方法参考 |
+| Learn | [Jev, job by job](https://github.com/WeBuildDatabases/jev-job-by-job) | 逐项讲解官方 cookbook，附 307 个测试样例和保存的结果 | README |
+| 评测 | [HarnessJevBench](https://github.com/agentscope-ai/HarnessJevBench) | 325 个任务，评测 Agent 框架里的决策点 | README |
+| 评测 | [cyber-jev-bench](https://github.com/inclusionAI/cyber-jev-bench) | 网络安全决策排行榜，含文本和视觉；题目不公开 | README |
+| 综述 | [REAL_JEV](https://github.com/OmniAI-Lab-CUHKSZ/REAL_JEV) | 类 Jev 模型综述，附 JevLimit 评测和论文列表 | README |
+
+#### 项目目录
+
+| 类型 | 项目 | 可以做什么 | 来源 |
+|---|---|---|---|
 | Directory | [Made with Jev](https://madewithjev.com/) | 项目、App、文章和作者演示索引 | 目录线索 |
 | Directory | [Awesome Jev (kraayenjon)](https://github.com/kraayenjon/awesome-jev) | 项目与实现方式的配套合集 | README |
 | Directory | [Awesome Jev (Anil-matcha)](https://github.com/Anil-matcha/awesome-jev-by-typesafe) | 更多项目与社区线索 | 目录线索 |
 | Directory | [LINUX DO / QianCheng](https://linux.do/t/topic/2919004) | 带原帖链接的 39 项用途汇总 | 汇总原文 |
 | Directory | [laya.tools](https://laya.tools) | 基于开源 Jev 替代模型 Laya 的项目目录，按平台和用途浏览，附 Laya 与 Jev 对比 | 目录线索 |
 | 工具与资源 | [Awesome Jev (OmniJev)](https://github.com/OmniJev/awesome-jev-gallery) | 浏览开放模型、项目和独立评测。 | Directory |
-| 工具与资源 | [prompt2jev](https://github.com/sumleo/prompt2jev) | 把 Prompt 转成结构化问题和调用代码。 | README |
-| Skills | [jev-skill-router](https://github.com/shimo4228/jev-skill-router) | Claude Code 钩子：Jev 按提示词推荐技能并记录。作者影子模式运行一周（539 次推荐中采纳 28 次），之后移除。 | README |
-| 工具与资源 | [jev-research-pipeline](https://github.com/shimo4228/jev-research-pipeline) | 每日研究笔记：Jev 判断哪些新论文和仓库与你的待解问题相关，LLM 生成笔记。 | README |
+| Directory | [Awesome Jev (heyjunpenn)](https://github.com/heyjunpenn/awesome-jev) | 带日期的 997 个项目快照，逐项说明 Jev 做哪个判断 | README |
+
+<a id="papers"></a>
+### 论文
+
+结论来自作者，多为预印本，我们没有复现。[JevGPT](#apps) 和 [VerdictAD](#apps) 收录在“应用”里。
+
+| 主题 | 论文 | 发现 | 来源 |
+|---|---|---|---|
+| Report | [Jev in the Wild: A Data-Driven Analysis of the Jev Model's Functionality, Applications and Ecosystem](https://arxiv.org/abs/2609.30216) | 首个基于数据的 Jev 应用生态综述与分析：覆盖 2,170 个公开 GitHub 项目，记录早期增长、应用领域与决策用途分布。 | 论文 |
+| 评测 | [Evaluating and Benchmarking the System One Model Jev](https://arxiv.org/abs/2609.37647) | 37 个数据集中，Jev 1.13 在 27 个上胜过 Qwen3.8-27B；选择题概率校准良好，是非题需要调阈值 | 论文 |
+| 评测 | [General Decision Models: Benchmarking and Insights Beyond Jev](https://arxiv.org/abs/2610.03935) | 11,257 道双语题：证据充分时表现好，专业知识和长流程任务较弱 | 论文 |
+| 评测 | [OmniDecisionBench](https://arxiv.org/abs/2611.28924) | 45 个多模态数据集：Jev 1.14 在离散判断上领先，通用视觉模型更擅长分级和定位 | 论文 |
+| 评测 | [XDecideBench](https://arxiv.org/abs/2611.01370) | 122 种语言：英语上的结果和阈值不能直接照搬 | 论文 |
+| 评审 | [To Jev or Not to Jev: When Can System-1 Decision Models Replace LLM Judges?](https://arxiv.org/abs/2611.00505) | 14 个决策模型里有 5 个在五项评审基准上与不开推理的 GPT-5.6 相当 | 论文 |
+| 校准 | [When Can You Trust a Jev Probability?](https://arxiv.org/abs/2612.07552) | 删掉证据后，Jev 等决策模型仍然很自信 | 论文 |
+| 局限 | [What Can't Jev Decide?](https://arxiv.org/abs/2610.24929) | 需要中间推理步骤时准确率下降，例如追踪同一条记录的多次更新 | 论文 |
+| 可靠性 | [Type-Safe Is Not Error-Free](https://arxiv.org/abs/2609.26758) | 模型可能只看选项名，忽略定义；[另一项研究](https://arxiv.org/abs/2610.02586)发现开放模型的问题出在提示拼接方式 | 论文 |
+| 可靠性 | [JevOut: Natural Context Can Flip Decision Models](https://arxiv.org/abs/2609.30243) | 看似普通的背景文字，让 61–73% 原本正确的判断改了答案 | 论文 |
+| 偏差 | [Are AI Decision Models Biased? A Case Study of Jev](https://arxiv.org/abs/2610.19619) | 41,500 次回答：无关数字和选项顺序会影响 Jev 的判断 | 论文 |
+| 安全 | [Decision Hijacking](https://arxiv.org/abs/2609.28613) | 注入内容会改变概率，但很少让 Jev 选中攻击者的目标动作 | 论文 |
+| 安全 | [Cheap to Adapt, Easy to Attack](https://arxiv.org/abs/2612.16507) | 用公开的同源模型构造图像攻击，可翻转私有模型 56% 的正确判断 | 论文 |
+| 安全 | [Evaluating Jev for LLM Moderation and Cascaded Guardrails](https://arxiv.org/abs/2612.07408) | 有害内容分类比 Llama Guard 4 高约 9 个 F1 点，但容易误判难辨的无害提示 | 论文 |
+| Agent | [Good Judgment, Bad Advice](https://arxiv.org/abs/2610.24649) | 给终端 Agent 加 Jev 检查点，成本上升 19%，通过率没有提高 | 论文 |
+| Agent | [JevAgentHarness](https://arxiv.org/abs/2610.21412) | 不先拟合置信度阈值就交出工具选择，成功率下降 19 个百分点 | 论文 |
+| Agent | [Learning to Formalize](https://arxiv.org/abs/2610.36595) | 换成更好的候选动作后，Jev 的机器人任务成功率从 11% 升到 46.5% | 论文 |
+| Agent | [JevAgent](https://arxiv.org/abs/2612.26255) | 训练视觉语言决策模型，在游戏和手机应用中选动作；[代码](https://github.com/taoszhang/JevAgent) | 论文 |
+| Agent | [GUI-JEV](https://arxiv.org/abs/2611.35786) | 直接从截图预测桌面操作；[代码和评测](https://github.com/XD111ds/GUI-JEV-REPO) | 论文 |
+| 模型设计 | [Small Heads, Strong Decisions](https://arxiv.org/abs/2611.15592) | 主干模型大小比复杂的决策头更重要 | 论文 |
+| 模型设计 | [LLM-as-Jev](https://arxiv.org/abs/2610.02076) | 4B 通用模型无需训练，就能追平同主干的类 Jev 模型 | 论文 |
 
 [本次项目核查](skills/jev/references/intake-2026-09-22.md) · [已有项目来源](skills/jev/references/ecosystem.md)
 
